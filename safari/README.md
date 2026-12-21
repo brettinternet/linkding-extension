@@ -11,6 +11,11 @@ Differences from upstream:
 - Touch devices get larger text and controls, tag suggestions as chips, and a pinned Save button.
 - The popup closes after saving by default.
 
+## Install
+
+- iOS and iPadOS: the App Store.
+- macOS: download `Linkding-<version>-macOS.zip` from [Releases](https://github.com/brettinternet/linkding-extension/releases), move the app to Applications, open it once, then enable the extension in Safari › Settings › Extensions. Requires Safari 18.4 or later.
+
 ## Build
 
 Requires bun and Xcode.
@@ -31,7 +36,7 @@ Run the `Linkding Extension (iOS)` or `Linkding Extension (macOS)` scheme, then 
 
 1. Bump `version` in `safari/manifest.json` and commit.
 2. Tag and push: `git tag v<version> && git push origin v<version>`.
-3. When the Release workflow finishes, submit the iOS and macOS builds for review in App Store Connect.
+3. When the Release workflow finishes, submit the iOS build for review in App Store Connect. The macOS app ships only from the GitHub release (see [Branding](#branding)).
 
 The workflow runs `safari/release.sh`. It sets the app version from `safari/manifest.json` and the build number from the current UTC time. It uploads both platforms to App Store Connect and attaches a notarized Developer ID build of the macOS app to the GitHub release.
 
@@ -45,6 +50,12 @@ Repository secrets:
 | `DEVELOPER_ID_P12_PASSWORD` | The `.p12` export password |
 
 Privacy policy for App Store Connect: [PRIVACY.md](PRIVACY.md).
+
+## Branding
+
+App Review rejected the macOS app under Guideline 4.1(a) for using the linkding name and logo, so it ships only from GitHub Releases. The iOS app was approved with the same branding, but an update could be rejected the same way.
+
+Written permission to use the linkding branding is requested in [sissbruecker/linkding-extension#157](https://github.com/sissbruecker/linkding-extension/issues/157). If granted, attach it in App Store Connect › App Review Information and resubmit the macOS app. If not, the `pagemark` branch rebrands the app as Pagemark.
 
 ## Syncing upstream
 

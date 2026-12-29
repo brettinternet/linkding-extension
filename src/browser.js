@@ -43,6 +43,10 @@ export async function getBrowserMetadata() {
   });
   const tab = tabs && tabs[0];
 
+  if (!tab) {
+    return { title: "", description: "" };
+  }
+
   const errorHandler = (error) => {
     console.error("Failed to load browser metadata", error);
     return { title: "", description: "" };
